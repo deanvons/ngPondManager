@@ -1,0 +1,1 @@
+export const API_URL_ROOT = "https://frontend-assignment-api-2awo.onrender.com"
