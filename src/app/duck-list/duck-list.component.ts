@@ -1,20 +1,38 @@
 import { Component } from '@angular/core';
 import { Duck } from '../models/Duck';
+import { DuckComponent } from "../duck/duck.component";
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-duck-list',
-  imports: [],
+  imports: [DuckComponent,CommonModule],
   templateUrl: './duck-list.component.html',
   styleUrl: './duck-list.component.css',
 })
 export class DuckListComponent {
   public number: number = 4;
 
+  public sampleDuck:Duck = {
+    nickName: "Sir Honksalot",
+    age: 5,
+    weight: 4.85,
+    id: 2,
+    pondId: null
+  }
 
+  public sampleDucks:Duck[]=[
+  { nickName: 'Quackers', age: 2, weight: 3.4, id: 1, pondId: null },
+  { nickName: 'Sir Honksalot', age: 5, weight: 4.85, id: 2, pondId: null },
+  { nickName: 'Lady Waddles', age: 1, weight: 2.1, id: 3, pondId: null },
+  { nickName: 'Mervin', age: 2, weight: 5, id: 4, pondId: null },
+  { nickName: 'Sir Testalot', age: 2, weight: 3.5, id: 6, pondId: null },
+];
 
-  public doSomething(duck:Duck):number{
-    
+  public doSomething(duck: Duck): number {
     return 4;
   }
 
+  public handleDuckSelected(duckId:number){
+    alert(`Duck selected ${duckId}`)
+  }
 }

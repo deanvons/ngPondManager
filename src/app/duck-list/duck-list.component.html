@@ -1,1 +1,3 @@
-<p>duck-list works! number is {{this.number}}</p>
+
+<app-duck [duck]="this.sampleDuck" (duckSelectedEvent)="handleDuckSelected($event)"/>
+<app-duck *ngFor="let duck of this.sampleDucks" [duck]="duck" (duckSelectedEvent)="handleDuckSelected($event)"/>
