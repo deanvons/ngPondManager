@@ -6,7 +6,7 @@ import { DuckService } from '../services/duck.service';
 import { filter, tap, map } from 'rxjs';
 import { WeatherReport } from '../models/WeatherReport';
 import { WeatherService } from '../services/weather.service';
-import { WeatherWidgetComponent } from "../weather-widget/weather-widget.component";
+import { WeatherWidgetComponent } from '../weather-widget/weather-widget.component';
 import { Router } from '@angular/router';
 
 @Component({
@@ -20,7 +20,11 @@ export class DuckListComponent implements OnInit {
   private readonly _weatherService: WeatherService;
   private readonly _router: Router;
 
-  constructor(duckService: DuckService, weatherService: WeatherService, router:Router) {
+  constructor(
+    duckService: DuckService,
+    weatherService: WeatherService,
+    router: Router,
+  ) {
     this._duckService = duckService;
     this._weatherService = weatherService;
     this._router = router;
@@ -45,11 +49,22 @@ export class DuckListComponent implements OnInit {
   ];
 
   // reading lifted state
-  public report!: WeatherReport;
+  // replace this with proxy pattern below
+  //public report!: WeatherReport;
+
+  // this ties the getter from the service to a variable called report
+  get report(): WeatherReport {
+    return this._weatherService.weatherReport;
+  }
+
+  set report(value: WeatherReport) {
+    this._weatherService.weatherReport = value;
+  }
 
   //load real duck data
   public ngOnInit(): void {
-    this.report = this._weatherService.weatherReport;
+    // replace this with proxy pattern above
+    //this.report = this._weatherService.weatherReport;
 
     // fetch the data and store it ?
     this._duckService
@@ -70,16 +85,21 @@ export class DuckListComponent implements OnInit {
 
   public handleDuckSelected(duckId: number) {
     //alert(`Duck selected ${duckId}`);
-    this._router.navigate(['/details',duckId])
+    this._router.navigate(['/details', duckId]);
   }
 
-  public goToDetails(){
-    this._router.navigate(['/details',0])
+  public goToDetails() {
+    this._router.navigate(['/details', 0]);
   }
 
-  public updateReport(){
-    console.log("updating")
-    this._weatherService.weatherReport = {...this.report, touched:true, wind:{speed: 0, direction:'No'}, conditions:{...this.report.conditions, summary:"Sunny"}}
+  public updateReport() {
+    console.log('updating');
+    this._weatherService.weatherReport = {
+      ...this.report,
+      touched: true,
+      wind: { speed: 0, direction: 'No' },
+      conditions: { ...this.report.conditions, summary: 'Sunny' },
+    };
     //this.report = this._weatherService.weatherReport;
   }
 }

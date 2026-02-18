@@ -14,16 +14,24 @@ import { Duck } from '../models/Duck';
 export class DuckDetailsComponent implements OnInit{
   constructor(
     // syntactic sugar for DI
-    private readonly weatherService: WeatherService,private readonly _url:ActivatedRoute, private readonly _duckService:DuckService
+    private readonly _weatherService: WeatherService,private readonly _url:ActivatedRoute, private readonly _duckService:DuckService
   ) {}
 
-    public report!: WeatherReport;
+    //public report!: WeatherReport;
+      get report(): WeatherReport {
+    return this._weatherService.weatherReport;
+  }
+
+  set report(value: WeatherReport) {
+    this._weatherService.weatherReport = value;
+  }
+
     public duck:Duck|undefined;
 
     
   ngOnInit(): void {
     // READ
-    this.report = this.weatherService.weatherReport;
+    //this.report = this._weatherService.weatherReport;
 
     console.log(this._url?.snapshot.paramMap.get('duckId'));
 

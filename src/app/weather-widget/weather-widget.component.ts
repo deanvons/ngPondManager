@@ -6,21 +6,27 @@ import { WeatherReport } from '../models/WeatherReport';
   selector: 'app-weather-widget',
   imports: [],
   templateUrl: './weather-widget.component.html',
-  styleUrl: './weather-widget.component.css'
+  styleUrl: './weather-widget.component.css',
 })
-export class WeatherWidgetComponent implements OnInit{
-
+export class WeatherWidgetComponent implements OnInit {
   constructor(
     // syntactic sugar for DI
-    private readonly weatherService: WeatherService
+    private readonly _weatherService: WeatherService,
   ) {}
 
-    public report!: WeatherReport;
+  //public report!: WeatherReport;
+  get report(): WeatherReport {
+    return this._weatherService.weatherReport;
+  }
 
-    
+  set report(value: WeatherReport) {
+    this._weatherService.weatherReport = value;
+  }
+
   ngOnInit(): void {
-    // READ
-    this.report = this.weatherService.weatherReport;
+    //this.updateReport();
+    // READ / manual load of state
+    // this.report = this._weatherService.weatherReport;
 
     // // UPDATE (replace whole object immutably)
     // this.weatherService.weatherReport = {
