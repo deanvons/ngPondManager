@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { WeatherReport } from '../models/WeatherReport';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -7,7 +8,7 @@ import { WeatherReport } from '../models/WeatherReport';
 export class WeatherService {
   constructor() {}
 
-  private sampleWeatherReport: WeatherReport = {
+  private _weatherReport  = new BehaviorSubject<WeatherReport>({
     location: 'Oslo',
     timestamp: new Date(),
 
@@ -32,36 +33,10 @@ export class WeatherService {
 
     humidity: 72,
     pressure: 1012,
-    touched:false
-  };
+    touched: false,
+  });
 
-  get weatherReport() {
-    return this.sampleWeatherReport;
-  }
-  set weatherReport(value: WeatherReport) {
-    this.sampleWeatherReport = value;
-  }
+  public weatherReport$ = this._weatherReport.asObservable();
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  
 }
