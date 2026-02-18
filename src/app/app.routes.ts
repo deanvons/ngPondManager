@@ -6,7 +6,7 @@ import { customGuardGuard } from './guards/custom-guard.guard';
 export const routes: Routes = [
 
 {path:"",component:DuckPagePage},
-{path:"details",component:DuckDetailsPage,canActivate:[customGuardGuard]}
+{path:"details/:duckId",component:DuckDetailsPage,canActivate:[customGuardGuard]}
 
 
 ];

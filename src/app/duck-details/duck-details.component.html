@@ -1,0 +1,12 @@
+<div>
+  <ul class="list-disc">
+    <li>General Conditions: {{ report.conditions.summary }}</li>
+    <li>Temp: {{ report.temperature.current }}</li>
+    <li>Edited by component: {{ report.touched }}</li>
+  </ul>
+  <h3>Behold a duck nameth {{duck?.nickName}}</h3>
+  <h3>Behold a duck aged {{duck?.age}}</h3>
+  <h3>Behold a duck weighed {{duck?.weight}}</h3>
+  <h3>Behold a duck ided {{duck?.id}}</h3>
+  <h3>Behold a duck pondeds {{duck?.pondId??"none"}}</h3>
+</div>

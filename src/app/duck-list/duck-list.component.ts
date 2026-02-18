@@ -4,17 +4,26 @@ import { DuckComponent } from '../duck/duck.component';
 import { CommonModule } from '@angular/common';
 import { DuckService } from '../services/duck.service';
 import { filter, tap, map } from 'rxjs';
+import { WeatherReport } from '../models/WeatherReport';
+import { WeatherService } from '../services/weather.service';
+import { WeatherWidgetComponent } from "../weather-widget/weather-widget.component";
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-duck-list',
-  imports: [DuckComponent, CommonModule],
+  imports: [DuckComponent, CommonModule, WeatherWidgetComponent],
   templateUrl: './duck-list.component.html',
   styleUrl: './duck-list.component.css',
 })
 export class DuckListComponent implements OnInit {
   private readonly _duckService: DuckService;
-  constructor(duckService: DuckService) {
+  private readonly _weatherService: WeatherService;
+  private readonly _router: Router;
+
+  constructor(duckService: DuckService, weatherService: WeatherService, router:Router) {
     this._duckService = duckService;
+    this._weatherService = weatherService;
+    this._router = router;
   }
 
   public number: number = 4;
@@ -35,19 +44,24 @@ export class DuckListComponent implements OnInit {
     { nickName: 'Sir Testalot', age: 2, weight: 3.5, id: 6, pondId: null },
   ];
 
+  // reading lifted state
+  public report!: WeatherReport;
+
   //load real duck data
   public ngOnInit(): void {
+    this.report = this._weatherService.weatherReport;
+
     // fetch the data and store it ?
     this._duckService
       .getDucks()
       .pipe(
         tap((currentData) => console.log(currentData)),
         map((ducks) => ducks.map((duck) => ({ ...duck, weight: 0 }))), //reset weight
-        tap((currentData) => console.log(currentData))
+        tap((currentData) => console.log(currentData)),
       )
       .subscribe((ducks) => (this.sampleDucks = ducks));
 
-      this._duckService.showSampleJokeThenCoffee();
+    this._duckService.showSampleJokeThenCoffee();
   }
 
   public doSomething(duck: Duck): number {
@@ -55,6 +69,17 @@ export class DuckListComponent implements OnInit {
   }
 
   public handleDuckSelected(duckId: number) {
-    alert(`Duck selected ${duckId}`);
+    //alert(`Duck selected ${duckId}`);
+    this._router.navigate(['/details',duckId])
+  }
+
+  public goToDetails(){
+    this._router.navigate(['/details',0])
+  }
+
+  public updateReport(){
+    console.log("updating")
+    this._weatherService.weatherReport = {...this.report, touched:true, wind:{speed: 0, direction:'No'}, conditions:{...this.report.conditions, summary:"Sunny"}}
+    //this.report = this._weatherService.weatherReport;
   }
 }

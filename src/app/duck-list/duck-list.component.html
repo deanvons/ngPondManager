@@ -1,3 +1,13 @@
-
-
+<div class="flex">
+    <div>
+<h3>General conditons: {{report.conditions.summary}}</h3>
+<!-- <h3>General conditons: {{_weatherService.weatherReport.conditions.summary}}</h3> -->
+<button (click)="goToDetails()" class="border-2 border-solid border-b-blue-700 m-2 hover:cursor-pointer hover:border-amber-200">Duck Details</button>
+<button (click)="updateReport()" class="border-2 border-solid border-b-blue-700 m-2 hover:cursor-pointer hover:border-amber-200">Update Report</button>
 <app-duck *ngFor="let duck of this.sampleDucks" [duck]="duck" (duckSelectedEvent)="handleDuckSelected($event)"/>
+    </div>
+      <div>
+        <app-weather-widget/>
+    </div>
+
+</div>
