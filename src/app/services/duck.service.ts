@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { API_URL_ROOT } from '../api/urls';
 import { Duck } from '../models/Duck';
-import { Observable } from 'rxjs';
+import { Observable, switchMap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -24,5 +24,28 @@ export class DuckService {
     return this._httpClient
       .get<Duck>(`${API_URL_ROOT}/ducks/${duckId}`)
       
+  }
+
+    showSampleJokeThenCoffee(): void {
+    this._httpClient
+      .get<any>(
+        'https://v2.jokeapi.dev/joke/Any?idRange=1-6'
+      )
+      .pipe(
+        // get some data from a request then use it for another request
+        // the subscriber just works with the final observable
+        // switch to another observable -> switchMap()
+        switchMap((jokeData:any) => {
+          return this._httpClient.get(
+            'https://island-survival-kit-builder.onrender.com/coffee/' +
+              jokeData.id
+          );
+        })
+      )
+      .subscribe({
+        next: (data: any) => {
+          console.log(data);
+        },
+      });
   }
 }

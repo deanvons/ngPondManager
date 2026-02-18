@@ -3,6 +3,7 @@ import { Duck } from '../models/Duck';
 import { DuckComponent } from '../duck/duck.component';
 import { CommonModule } from '@angular/common';
 import { DuckService } from '../services/duck.service';
+import { filter, tap, map } from 'rxjs';
 
 @Component({
   selector: 'app-duck-list',
@@ -39,8 +40,14 @@ export class DuckListComponent implements OnInit {
     // fetch the data and store it ?
     this._duckService
       .getDucks()
+      .pipe(
+        tap((currentData) => console.log(currentData)),
+        map((ducks) => ducks.map((duck) => ({ ...duck, weight: 0 }))), //reset weight
+        tap((currentData) => console.log(currentData))
+      )
       .subscribe((ducks) => (this.sampleDucks = ducks));
 
+      this._duckService.showSampleJokeThenCoffee();
   }
 
   public doSomething(duck: Duck): number {
