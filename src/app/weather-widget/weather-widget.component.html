@@ -1,9 +1,21 @@
+
 <div class="border-4 border-solid border-amber-500 absolute top-0 right-0 p-5">
-  <p>weather-widget works!</p>
-  <ul class="list-disc">
-    <li>General Conditions: {{ report.conditions.summary }}</li>
-    <li>Temp: {{ report.temperature.current }}</li>
-    <li>Wind Direction: {{ report.wind.direction }}</li>
-    <li>Edited by component: {{ report.touched }}</li>
-  </ul>
+<ul class="list-disc">
+<li>General Conditions: {{ (report$ | async)?.conditions?.summary }}</li>
+<li>Temp: {{ (report$ | async)?.temperature?.current }}</li>
+<li>Wind Direction: {{ (report$ | async)?.wind?.direction }}</li>
+<li>Edited by component: {{ (report$ | async)?.touched }}</li></ul>
 </div>
+
+
+<!-- <div class="border-4 border-solid border-amber-500 absolute top-0 right-0 p-5">
+  <ng-container *ngIf="report$ | async as report">
+    <p>weather-widget works!</p>
+    <ul class="list-disc">
+      <li>General Conditions: {{ report.conditions.summary }}</li>
+      <li>Temp: {{ report.temperature.current }}</li>
+      <li>Wind Direction: {{ report.wind.direction }}</li>
+      <li>Edited by component: {{ report.touched }}</li>
+    </ul>
+  </ng-container>
+</div> -->

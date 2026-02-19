@@ -23,7 +23,7 @@ export class DuckDetailsComponent implements OnInit{
     
   ngOnInit(): void {
     // READ
-    this.report = this.weatherService.weatherReport;
+    //this.report = this.weatherService.weatherReport;
 
     console.log(this._url?.snapshot.paramMap.get('duckId'));
 

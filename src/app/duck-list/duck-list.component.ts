@@ -49,7 +49,7 @@ export class DuckListComponent implements OnInit {
 
   //load real duck data
   public ngOnInit(): void {
-    this.report = this._weatherService.weatherReport;
+    //this.report = this._weatherService.weatherReport;
 
     // fetch the data and store it ?
     this._duckService
@@ -79,7 +79,7 @@ export class DuckListComponent implements OnInit {
 
   public updateReport(){
     console.log("updating")
-    this._weatherService.weatherReport = {...this.report, touched:true, wind:{speed: 0, direction:'No'}, conditions:{...this.report.conditions, summary:"Sunny"}}
+    //this._weatherService.weatherReport = {...this.report, touched:true, wind:{speed: 0, direction:'No'}, conditions:{...this.report.conditions, summary:"Sunny"}}
     //this.report = this._weatherService.weatherReport;
   }
 }

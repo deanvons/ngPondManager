@@ -1,34 +1,21 @@
 import { Component, OnInit } from '@angular/core';
 import { WeatherService } from '../services/weather.service';
 import { WeatherReport } from '../models/WeatherReport';
+import { Observable } from 'rxjs';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-weather-widget',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './weather-widget.component.html',
-  styleUrl: './weather-widget.component.css'
+  styleUrl: './weather-widget.component.css',
 })
-export class WeatherWidgetComponent implements OnInit{
+export class WeatherWidgetComponent {
 
-  constructor(
-    // syntactic sugar for DI
-    private readonly weatherService: WeatherService
-  ) {}
+  public report$!: Observable<WeatherReport>;
 
-    public report!: WeatherReport;
-
-    
-  ngOnInit(): void {
-    // READ
-    this.report = this.weatherService.weatherReport;
-
-    // // UPDATE (replace whole object immutably)
-    // this.weatherService.weatherReport = {
-    //   ...this.weatherService.weatherReport,
-    //   temperature: {
-    //     ...this.weatherService.weatherReport.temperature,
-    //     current: 0
-    //   }
-    // };
+  constructor(private readonly weatherService: WeatherService) {
+    this.report$ = this.weatherService.weatherReport$;
   }
 }
+
