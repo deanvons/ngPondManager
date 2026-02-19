@@ -82,4 +82,8 @@ export class DuckListComponent implements OnInit {
     this._weatherService.weatherReport = {...this.report, touched:true, wind:{speed: 0, direction:'No'}, conditions:{...this.report.conditions, summary:"Sunny"}}
     //this.report = this._weatherService.weatherReport;
   }
+
+  public goToDuckForm(){
+    this._router.navigate(['/form'])
+  }
 }

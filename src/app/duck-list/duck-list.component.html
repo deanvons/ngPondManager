@@ -4,6 +4,7 @@
 <!-- <h3>General conditons: {{_weatherService.weatherReport.conditions.summary}}</h3> -->
 <button (click)="goToDetails()" class="border-2 border-solid border-b-blue-700 m-2 hover:cursor-pointer hover:border-amber-200">Duck Details</button>
 <button (click)="updateReport()" class="border-2 border-solid border-b-blue-700 m-2 hover:cursor-pointer hover:border-amber-200">Update Report</button>
+<button (click)="goToDuckForm()" class="border-2 border-solid border-b-blue-700 m-2 hover:cursor-pointer hover:border-amber-200">Duck Form</button>
 <app-duck *ngFor="let duck of this.sampleDucks" [duck]="duck" (duckSelectedEvent)="handleDuckSelected($event)"/>
     </div>
       <div>
