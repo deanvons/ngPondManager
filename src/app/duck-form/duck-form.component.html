@@ -1,1 +1,135 @@
-<p>duck-form works!</p>
+<div class="max-w-xl mx-auto p-6">
+  <div class="rounded-lg border p-6 shadow-sm space-y-4">
+    <div>
+      <h2 class="text-xl font-semibold">Create Duck</h2>
+      <p class="text-sm text-gray-500">Template-driven form (ngForm + ngModel)</p>
+    </div>
+
+    <form
+      #f="ngForm"
+      (ngSubmit)="submit(f)"
+      class="space-y-4"
+    >
+      <!-- Nickname -->
+      <div class="space-y-1">
+    <label class="block text-sm font-medium">Nick name</label>
+
+  <input
+    class="w-full border rounded px-3 py-2"
+    name="nickName"
+    [(ngModel)]="model.nickName"
+    required
+    minlength="3"
+    maxlength="16"
+    [pattern]="nickNamePattern"
+    #nickName="ngModel"
+    (input)="onNickNameTyping()"
+    placeholder="e.g. Sir_Honksalot"
+  />
+
+  <!-- Debounced error display -->
+  <div class="text-sm text-red-600" *ngIf="showNickNameErrors && nickName.invalid">
+    <div *ngIf="nickName.errors?.['required']">Nickname is required.</div>
+    <div *ngIf="nickName.errors?.['minlength']">Min length is 3.</div>
+    <div *ngIf="nickName.errors?.['maxlength']">Max length is 16.</div>
+    <div *ngIf="nickName.errors?.['pattern']">
+      Must start with a letter, then letters/numbers, optional single - or _ separators (no spaces).
+    </div>
+  </div>
+
+  <!-- Tiny debug panel (optional but useful in teaching) -->
+  <pre class="text-xs bg-gray-50 border rounded p-2 mt-2">
+value: {{ model.nickName }}
+valid: {{ nickName.valid }}
+errors: {{ nickName.errors | json }}
+showErrors: {{ showNickNameErrors }}
+  </pre>
+      </div>
+
+      <!-- Age + Weight -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="space-y-1">
+          <label class="block text-sm font-medium">Age</label>
+          <input
+            class="w-full rounded border px-3 py-2 focus:outline-none focus:ring"
+            name="age"
+            type="number"
+            [(ngModel)]="model.age"
+            required
+            min="0"
+            #age="ngModel"
+          />
+          <p class="text-sm text-red-600" *ngIf="age.invalid && age.touched">
+            <span *ngIf="age.errors?.['required']">Age is required.</span>
+            <span *ngIf="age.errors?.['min']">Age must be 0 or more.</span>
+          </p>
+        </div>
+
+        <div class="space-y-1">
+          <label class="block text-sm font-medium">Weight</label>
+          <input
+            class="w-full rounded border px-3 py-2 focus:outline-none focus:ring"
+            name="weight"
+            type="number"
+            [(ngModel)]="model.weight"
+            required
+            min="0"
+            #weight="ngModel"
+          />
+          <p class="text-sm text-red-600" *ngIf="weight.invalid && weight.touched">
+            <span *ngIf="weight.errors?.['required']">Weight is required.</span>
+            <span *ngIf="weight.errors?.['min']">Weight must be 0 or more.</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- ID + PondId -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="space-y-1">
+          <label class="block text-sm font-medium">ID</label>
+          <input
+            class="w-full rounded border px-3 py-2 focus:outline-none focus:ring"
+            name="id"
+            type="number"
+            [(ngModel)]="model.id"
+            required
+            min="1"
+            #id="ngModel"
+          />
+          <p class="text-sm text-red-600" *ngIf="id.invalid && id.touched">
+            <span *ngIf="id.errors?.['required']">ID is required.</span>
+            <span *ngIf="id.errors?.['min']">ID must be 1 or more.</span>
+          </p>
+        </div>
+
+        <div class="space-y-1">
+          <label class="block text-sm font-medium">Pond ID (optional)</label>
+          <input
+            class="w-full rounded border px-3 py-2 focus:outline-none focus:ring"
+            name="pondId"
+            type="number"
+            [(ngModel)]="model.pondId"
+            placeholder="leave blank for null"
+          />
+        </div>
+      </div>
+
+      <!-- Buttons [disabled]="f.invalid" -->
+      <div class="flex items-center gap-2 pt-2">
+        <button
+          type="submit"
+          
+          class="rounded bg-black text-white px-4 py-2 disabled:opacity-50"
+        >
+          Submit
+        </button>
+
+        <span class="text-sm text-gray-500">
+          Status: <span class="font-mono">{{ f.status }}</span>
+        </span>
+      </div>
+
+
+    </form>
+  </div>
+</div>

@@ -4,7 +4,7 @@ import { DuckListComponent } from "./duck-list/duck-list.component";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, DuckListComponent],
+  imports: [RouterOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
